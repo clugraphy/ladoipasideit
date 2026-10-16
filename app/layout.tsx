@@ -1,7 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-// import { Analytics } from '@vercel/analytics/react';
+import { GoogleAnalytics } from './components/GoogleAnalytics';
 import { unstable_ViewTransition as ViewTransition } from 'react';
 import { NavBar } from './components/NavBar';
 import { TvNoiseTransition } from './components/CrackedScreenTransition';
@@ -41,6 +41,7 @@ export default function RootLayout({
           </main>
         </div>
         <Footer />
+        <GoogleAnalytics measurementId="G-4DXVWFL2BM" />
       </body>
     </html>
   );
