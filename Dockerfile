@@ -6,7 +6,7 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 # Install pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN corepack enable && corepack prepare pnpm@10.28.1 --activate
 
 # Install dependencies based on the preferred package manager
 COPY package.json pnpm-lock.yaml ./
@@ -17,7 +17,7 @@ FROM base AS builder
 WORKDIR /app
 
 # Install pnpm in builder stage
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN corepack enable && corepack prepare pnpm@10.28.1 --activate
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
