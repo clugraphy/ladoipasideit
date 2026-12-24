@@ -12,27 +12,13 @@ import {
 } from "@/components/ui/resizable-navbar";
 import { useState } from "react";
 import TrueFocus from "@/components/ui/true-focus";
+import { navItems } from "@/lib/site";
 
 export function NavBar() {
-    const navItems = [
-        {
-            name: "Projects",
-            link: "/projects",
-        },
-        {
-            name: "Work",
-            link: "/work",
-        },
-        {
-            name: "Contact",
-            link: "/contact",
-        },
-    ];
-
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     return (
-        <div className="relative w-full">
+        <div className="only-original relative w-full">
             <Navbar>
                 {/* Desktop Navigation */}
                 <NavBody>

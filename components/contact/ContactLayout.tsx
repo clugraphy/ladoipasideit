@@ -15,7 +15,7 @@ export function ContactLayout({ children, className }: ContactLayoutProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className={cn(
-                'container mx-auto px-4 py-8 max-w-4xl',
+                'page-layout container mx-auto px-4 py-8 max-w-4xl',
                 className
             )}
         >

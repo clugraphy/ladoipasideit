@@ -9,7 +9,7 @@ export function AnimatedName() {
     <ViewTransition>
       <Link
         href="/"
-        className="flex items-center gap-4 mb-8 font-medium text-gray-400 dark:text-zinc-400"
+        className="back-link flex items-center gap-4 mb-8 font-medium text-gray-400 dark:text-zinc-400"
       >
         <motion.span
           className="text-3xl hover:text-gray-600 dark:hover:text-zinc-200 transition-colors duration-200"

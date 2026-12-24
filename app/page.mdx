@@ -1,6 +1,12 @@
 import { NameTransition } from "./name";
+import { PostInfo } from "./components/PostInfo";
+import { Storefront } from "./components/Storefront";
 
 export const metadata = { alternates: { canonical: '/' } };
+
+<section className="home-hero">
+
+<div className="home-intro">
 
 <NameTransition />
 
@@ -8,14 +14,28 @@ Sunt full stack developer și îmi place să dezvolt aplicații și tool-uri, au
 
 >
 
+</div>
+
+<Storefront />
+
+</section>
+
+<section className="home-devlog">
+
 ## Dev Log
 
-- [Devlog #4 – MVP-uri la viteza AI și visul unui hub-cafenea pentru devs](/b/devlog-ai-mvp-cafe)
-- [Primul post este cel mai greu](/b/first-post)
-- [Devlog #3 – Cum mi-am automatizat publicarea devlog-ului direct din Codex](/b/codex-automation)
-- [LLM Testing](/b/test-mdx)
-- [Cine sunt](/b/cine-sunt)
-- [Incep E-Commerce](/b/ecommerce-project)
+- [Devlog #4 – MVP-uri la viteza AI și visul unui hub-cafenea pentru devs](/b/devlog-ai-mvp-cafe) <PostInfo slug="devlog-ai-mvp-cafe" />
+- [Primul post este cel mai greu](/b/first-post) <PostInfo slug="first-post" />
+- [Devlog #3 – Cum mi-am automatizat publicarea devlog-ului direct din Codex](/b/codex-automation) <PostInfo slug="codex-automation" />
+- [LLM Testing](/b/test-mdx) <PostInfo slug="test-mdx" />
+- [Cine sunt](/b/cine-sunt) <PostInfo slug="cine-sunt" />
+- [Incep E-Commerce](/b/ecommerce-project) <PostInfo slug="ecommerce-project" />
+
+</section>
+
+<section className="home-links">
+
+<div>
 
 ## Projects
 
@@ -23,6 +43,14 @@ Sunt full stack developer și îmi place să dezvolt aplicații și tool-uri, au
 - [next-email-client](https://github.com/clugraphy/next-email-client)
 - [next-music-player](https://github.com/clugraphy/next-music-player)
 
+</div>
+
+<div>
+
 ## work
 
 - [co-pilot @ladoipasiperisoru](https://aladin.ceverything.ro)
+
+</div>
+
+</section>

@@ -15,7 +15,7 @@ export function ProjectsLayout({ children, className }: ProjectsLayoutProps) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
             className={cn(
-                'container mx-auto px-4 py-8 max-w-7xl',
+                'page-layout container mx-auto px-4 py-8 max-w-7xl',
                 className
             )}
         >

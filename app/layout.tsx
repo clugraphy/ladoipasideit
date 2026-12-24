@@ -1,14 +1,33 @@
 import './globals.css';
+import './views/views.css';
+import './views/magazin.css';
+import './views/editor.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Barlow_Condensed, Inter, JetBrains_Mono } from 'next/font/google';
 import { GoogleAnalytics } from './components/GoogleAnalytics';
 import { ViewTransition } from 'react';
 import { NavBar } from './components/NavBar';
 import { TvNoiseTransition } from './components/CrackedScreenTransition';
 import { BackgroundLines } from '@/components/ui/background-lines';
+import { ViewSwitcher } from './components/ViewSwitcher';
+import { EditorChrome, ShopHeader } from './components/ViewChrome';
+import { getPosts } from '@/lib/posts';
 import { siteUrl } from '@/lib/site';
+import { viewInitScript } from '@/lib/views';
 
 const inter = Inter({ subsets: ['latin'] });
+// Only used by the alternative views, so they are fetched when needed.
+const shopFont = Barlow_Condensed({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['500', '700', '800'],
+  variable: '--font-shop',
+  preload: false
+});
+const editorFont = JetBrains_Mono({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-editor',
+  preload: false
+});
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -19,18 +38,30 @@ export const metadata: Metadata = {
   description: 'Full Stack Developer, La Doi Pasi de IT, travelling in my spare time.'
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const posts = await getPosts();
+
   return (
-    <html lang="en" className={`${inter.className} h-full dark`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.className} ${shopFont.variable} ${editorFont.variable} h-full dark`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: viewInitScript }} />
+      </head>
       <body className="antialiased tracking-tight min-h-full flex flex-col bg-background text-foreground">
+        <ViewSwitcher />
         <NavBar />
+        <ShopHeader />
+        <EditorChrome posts={posts} />
         <div className="flex-1 flex flex-col">
           <main className="flex-1 max-w-[60ch] mx-auto w-full space-y-6 p-8">
-            <BackgroundLines>
+            <BackgroundLines className="site-canvas">
               <TvNoiseTransition>
                 <ViewTransition name="test">{children}</ViewTransition>
               </TvNoiseTransition>
@@ -53,7 +84,7 @@ function Footer() {
   ];
 
   return (
-    <footer className="mt-12 text-center">
+    <footer className="site-footer mt-12 text-center">
       <div className="flex justify-center space-x-4 tracking-tight">
         {links.map((link) => (
           <a

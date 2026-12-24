@@ -23,7 +23,7 @@ export function ProjectCard({ title, description, tech, link, Icon }: ProjectCar
                 rotate: [0, -1, 1, 0],
                 transition: { rotate: { duration: 0.3 } }
             }}
-            className="aspect-square relative p-6 rounded-lg shadow-lg transition-all
+            className="project-card aspect-square relative p-6 rounded-lg shadow-lg transition-all
                       bg-gradient-to-br from-yellow-100 to-yellow-200 
                       dark:from-white/90 dark:to-white/95
                       before:content-[''] before:absolute before:top-0 before:left-[50%] 

@@ -1,0 +1,54 @@
+/* Shared by every view: which parts belong to which view, and the switcher.
+   These files are unlayered on purpose, so they win over Tailwind utilities. */
+.only-magazin,
+.only-editor,
+.post-info {
+  display: none;
+}
+
+.view-switcher {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 70;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #171717;
+  font-size: 14px;
+  box-shadow: 0 0 0 1px #525252;
+}
+
+.view-switcher button {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 7px;
+  color: #d4d4d4;
+  cursor: pointer;
+}
+
+.view-switcher button:hover {
+  color: #fff;
+  background: #333;
+}
+
+/* Styled from the attribute, not from React state, so it is right at first paint. */
+html:not([data-view]) .view-switcher button:nth-child(1),
+[data-view='original'] .view-switcher button:nth-child(1),
+[data-view='magazin'] .view-switcher button:nth-child(2),
+[data-view='editor'] .view-switcher button:nth-child(3) {
+  background: #f7941d;
+  color: #000;
+}
+
+.view-switcher button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (min-width: 1280px) {
+  .view-switcher {
+    position: fixed;
+  }
+}

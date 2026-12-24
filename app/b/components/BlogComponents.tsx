@@ -40,7 +40,7 @@ export function BlogAuthor({ children }: BlogAuthorProps) {
 
 export function BlogTags({ tags }: BlogTagsProps) {
     return (
-        <div className="flex flex-wrap gap-2 mt-2">
+        <div className="post-tags flex flex-wrap gap-2 mt-2">
             {tags.map((tag) => (
                 <span
                     key={tag}
@@ -60,7 +60,7 @@ export function BlogMeta({ title, author, date, tags }: {
     tags: string[];
 }) {
     return (
-        <div className="space-y-4 mb-8">
+        <div className="post-meta space-y-4 mb-8">
             <BlogTitle>{title}</BlogTitle>
             <div className="flex items-center space-x-2">
                 <BlogAuthor>{author}</BlogAuthor>

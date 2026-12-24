@@ -1,0 +1,161 @@
+/* "Editor": the same pages as files in a code editor. */
+html[data-view='editor'] {
+  --side: #16161e;
+  --page: #1a1b26;
+  --line: #2f3349;
+  --text: #c8d0f0;
+  --dim: #8089b3;
+  --gutter: 56px;
+  color-scheme: dark;
+  background: var(--page);
+
+  .only-original { display: none; }
+  .only-editor { display: block; }
+
+  body {
+    background: var(--page);
+    color: var(--text);
+    font-family: var(--font-editor), monospace;
+    font-variant-ligatures: none;
+    letter-spacing: normal;
+  }
+
+  /* Explorer: a row of files on small screens, a sidebar on wide ones */
+  .editor-chrome { padding-top: 62px; background: var(--side); font-size: 14px; }
+  .editor-explorer { display: flex; overflow-x: auto; border-block: 1px solid var(--line); }
+  .editor-explorer ul { display: flex; }
+  .editor-project, .editor-explorer p { display: none; }
+  .editor-explorer li a {
+    display: block;
+    padding: 12px 14px;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .editor-explorer li a:hover { color: #fff; }
+  .editor-explorer li a[aria-current] { background: var(--page); color: #fff; box-shadow: inset 0 2px #f7941d; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #f7941d; outline-offset: -2px; }
+  .editor-tabs { display: none; }
+
+  /* The open file. Every block gets a line number. */
+  main { max-width: none; margin: 0; padding: 28px 16px 56px 0; counter-reset: line; }
+  .site-canvas { min-height: 0; padding-left: var(--gutter); background: none; }
+  .site-canvas > svg { display: none; }
+  .site-canvas > div { max-width: 78ch; }
+  .page-layout { max-width: none; margin: 0; padding: 0; }
+
+  main :is(h1, h2, h3, p, li, pre, .post-meta) { counter-increment: line; }
+  main :is(h1, h2, h3, p, li, pre, .post-meta)::before {
+    content: counter(line);
+    position: absolute;
+    left: calc(var(--gutter) * -1);
+    width: calc(var(--gutter) - 18px);
+    color: #626b95;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 26px;
+    text-align: right;
+  }
+
+  :is(h1, h2, h3) {
+    display: list-item;
+    list-style: '# ' inside;
+    margin: 32px 0 10px;
+    padding: 0;
+    color: #7aa2f7;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 26px;
+  }
+  h1 { margin-top: 0; font-size: 24px; line-height: 32px; }
+  .home-intro h1 > span:last-child { display: inline-block; vertical-align: top; }
+  h2 { list-style-type: '## '; font-size: 18px; }
+  h3 { list-style-type: '### '; }
+  :is(h1, h2, h3)::marker { color: #bb9af7; }
+  p, ul, ol, blockquote { color: var(--text); font-size: 15px; line-height: 26px; }
+  p, blockquote { margin-block: 12px; }
+  main ul { padding-left: 2ch; list-style: '- '; }
+  main ol { padding-left: 4ch; }
+  li { padding-left: 0; }
+  li::marker { color: #f7941d; }
+  strong { color: #e0af68; font-weight: 700; }
+  main a { color: #9ece6a; text-decoration: underline; text-decoration-color: #4b6a35; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  main a:hover { color: #fff; }
+  blockquote { margin-left: 0; padding-left: 16px; border-left: 3px solid #565f89; }
+  blockquote:empty { display: none; }
+  code { font-family: inherit; }
+  code:not(pre code) { background: #292e42; }
+  code:not(pre code) span { color: #89ddff !important; }
+  pre { background: var(--side); border: 1px solid var(--line); border-radius: 0; }
+  small, large { color: var(--dim); }
+
+  /* Front matter */
+  .post-meta { margin: 0 0 16px; color: var(--dim); font-size: 14px; line-height: 26px; }
+  .post-meta > * { margin: 0; }
+  .post-meta h1 { display: none; }
+  .post-meta :is(span, time) { color: var(--dim); }
+  .post-tags { gap: 0 14px; }
+  .post-tags span { padding: 0; background: none; font-size: 14px; }
+  .post-tags span::before { content: '#'; }
+  .back-link { margin-bottom: 20px; gap: 10px; }
+  .back-link span { font-size: 15px; }
+
+  .post-info { display: block; color: var(--dim); font-size: 13px; }
+  .post-info::before { content: '// '; }
+  .post-info b { font-weight: 400; }
+  .post-info small { font-size: inherit; color: inherit; }
+
+  .project-card {
+    aspect-ratio: auto;
+    background: var(--side);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .project-card::before { display: none; }
+  main :is(.project-card h3, .project-card p, li > p)::before { content: none; }
+  main :is(.project-card h3, .project-card p, li > p) { counter-increment: none; }
+  .project-card h3 { margin-top: 0; }
+  .project-card :is(p, span, a, div) { color: var(--text); }
+  .project-card span { background-color: #292e42; }
+  .project-card a span { background: none; }
+  main .grid { margin-inline: 0; padding-inline: 0; }
+
+  form { max-width: 560px; }
+  form :is(input, textarea) { min-height: 44px; background: var(--side); border: 1px solid #565f89; color: #fff; font-size: 16px; }
+  form textarea { min-height: 150px; }
+  form ::placeholder { color: var(--dim); }
+  form button { min-height: 46px; background: #f7941d; color: #000; font-size: 15px; font-weight: 700; }
+  form button:hover { background: #ffab42; }
+
+  /* Status bar */
+  .site-footer { margin: 0; padding: 8px 16px; background: #3d59a1; font-size: 13px; }
+  .site-footer > div { flex-wrap: wrap; justify-content: flex-start; }
+  .site-footer a { color: #fff; }
+  .site-footer a:hover { color: #fff; text-decoration: underline; }
+  body > button { width: 100%; margin: 0; padding: 8px 16px; background: var(--side); color: var(--dim); text-align: left; }
+
+  @media (min-width: 900px) {
+    --gutter: 72px;
+    body { padding-left: 270px; }
+    .editor-chrome { padding: 0; }
+    .editor-explorer {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 270px;
+      display: block;
+      overflow-y: auto;
+      padding: 18px 0;
+      background: var(--side);
+      border: 0;
+      border-right: 1px solid var(--line);
+    }
+    .editor-explorer ul { display: block; }
+    .editor-explorer .editor-project { display: block; padding: 4px 20px 14px; color: #fff; font-weight: 700; }
+    .editor-explorer p { display: block; margin: 8px 0 0; padding: 6px 20px; font-size: 14px; color: var(--text); }
+    .editor-explorer li a { padding: 6px 20px; overflow: hidden; text-overflow: ellipsis; }
+    .editor-explorer .editor-folder a { padding-left: 36px; }
+    .editor-explorer li a[aria-current] { background: #292e42; box-shadow: inset 3px 0 #f7941d; }
+    .editor-tabs { display: flex; height: 62px; align-items: flex-end; border-bottom: 1px solid var(--line); }
+    .editor-tabs span { margin-bottom: -1px; padding: 11px 22px; background: var(--page); color: #fff; box-shadow: inset 0 2px #f7941d; }
+  }
+}
