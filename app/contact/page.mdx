@@ -1,44 +1,22 @@
 import { ContactLayout } from "@/components/contact/ContactLayout";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { contactEmail } from "@/lib/site";
 
 export const metadata = {
-  title: "Contact Me (It Won't Work)",
-  description:
-    "A contact page that's mostly for show. Just use social media instead.",
+  title: "Contact Me",
+  description: "Reach Catalin Stroe by email or on social media.",
 };
 
 <ContactLayout>
-  # Contact Me (But Don't Actually)
-
-Look, I'll be honest with you - this contact form is mostly here because it looks professional.
-I probably won't check it as often as I should. 😅
-
-## The Truth About Contact Forms
-
-- They're like digital message bottles - you never know if they'll reach their destination
-- They often end up in spam folders (mine included)
-- They're about as effective as shouting into the void (but less cathartic)
-
-## Better Ways to Reach Me
+  # Contact Me
 
 - **LinkedIn**: [Let's connect professionally](https://linkedin.com/in/alexandru.catalin.stroe) - I actually check this!
-- **Instagram**: [@yourhandle](https://instagram.com/clugraphy) - For the more casual stuff
-- **Email**: [alexandru.catalin.stroe@gmail.com](mailto:alexandru.catalin.stroe@gmail.com) - If you must (but really, just use LinkedIn)
+- **Instagram**: [@clugraphy](https://instagram.com/clugraphy) - For the more casual stuff
+- **Email**: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
 
-## Still Want to Try?
+## Write an email
 
-Fine, be my guest! Fill out the form below.
-But remember, you've been warned! 🚨
-
-{" "}
-
-{" "}
+Fill out the form to open a draft in your email app, where you can review and send it.
 <ContactForm />
-
-{" "}
-<small className="text-gray-500 mt-4 block">
-  P.S. If you're reading this and thinking "wow, this is unprofessional" -
-  you're probably right! But at least I'm honest about it. 😉
-</small>
 
 </ContactLayout>

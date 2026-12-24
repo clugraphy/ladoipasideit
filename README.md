@@ -46,14 +46,19 @@ pnpm build
 
 ## Running Locally
 
-This application requires Node.js v18.17+.
+Use Node.js 24 LTS and the pnpm version pinned in `package.json`.
 
 ```bash
-git clone https://github.com/catalin-stroe/site.git
-cd site
-pnpm install
+git clone https://github.com/clugraphy/ladoipasideit.git
+cd ladoipasideit
+pnpm install --frozen-lockfile
 pnpm dev
 ```
+
+Run `pnpm typecheck`, `pnpm build`, and `pnpm audit` to validate changes.
+
+The optional `POSTGRES_URL` supplies redirects at build time. For a remote
+database, include `sslmode=verify-full` in the URL to verify its TLS certificate.
 
 ## Docker Support
 
@@ -73,5 +78,3 @@ docker run -p 3000:3000 catalin-site
 2. You are free to use this code as inspiration.
 3. Please do not copy it directly.
 4. Crediting both the original author (Lee Robinson) and current maintainer (Catalin Stroe) is appreciated.
-
-Please remove all of my personal information by running `

@@ -1,61 +1,26 @@
 'use client'
 
-import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { useToast } from '@/components/ui/use-toast'
+import { contactEmail } from '@/lib/site'
 
 export function ContactForm() {
-    const { toast } = useToast()
-    const [isSubmitting, setIsSubmitting] = useState(false)
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-    })
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault()
-        setIsSubmitting(true)
-
-        try {
-            // Here you would typically send the form data to your backend
-            await new Promise(resolve => setTimeout(resolve, 1000)) // Simulated API call
-
-            toast({
-                title: "Message sent!",
-                description: "We'll get back to you as soon as possible.",
-            })
-
-            setFormData({
-                name: '',
-                email: '',
-                subject: '',
-                message: ''
-            })
-        } catch (error) {
-            toast({
-                title: "Error",
-                description: "Something went wrong. Please try again.",
-                variant: "destructive",
-            })
-        } finally {
-            setIsSubmitting(false)
-        }
-    }
-
-    const handleChange = (
-        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-    ) => {
-        const { name, value } = e.target
-        setFormData(prev => ({ ...prev, [name]: value }))
+    function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        const subject = String(data.get('subject') ?? '').trim()
+        const message = String(data.get('message') ?? '').replace(/\r?\n/g, '\r\n')
+        const body = `${message}\r\n\r\n${data.get('name')} (${data.get('email')})`
+        window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     }
 
     return (
         <motion.form
+            action={`mailto:${contactEmail}`}
+            method="post"
+            encType="text/plain"
             onSubmit={handleSubmit}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -70,8 +35,8 @@ export function ContactForm() {
                 <Input
                     name="name"
                     placeholder="Your Name"
-                    value={formData.name}
-                    onChange={handleChange}
+                    aria-label="Your name"
+                    autoComplete="name"
                     required
                     className="w-full"
                 />
@@ -86,8 +51,8 @@ export function ContactForm() {
                     name="email"
                     type="email"
                     placeholder="Your Email"
-                    value={formData.email}
-                    onChange={handleChange}
+                    aria-label="Your email"
+                    autoComplete="email"
                     required
                     className="w-full"
                 />
@@ -101,8 +66,7 @@ export function ContactForm() {
                 <Input
                     name="subject"
                     placeholder="Subject"
-                    value={formData.subject}
-                    onChange={handleChange}
+                    aria-label="Subject"
                     required
                     className="w-full"
                 />
@@ -116,8 +80,7 @@ export function ContactForm() {
                 <Textarea
                     name="message"
                     placeholder="Your Message"
-                    value={formData.message}
-                    onChange={handleChange}
+                    aria-label="Your message"
                     required
                     className="w-full min-h-[150px]"
                 />
@@ -130,12 +93,11 @@ export function ContactForm() {
             >
                 <Button
                     type="submit"
-                    disabled={isSubmitting}
                     className="w-full"
                 >
-                    {isSubmitting ? 'Sending...' : 'Send Message'}
+                    Open email draft
                 </Button>
             </motion.div>
         </motion.form>
     )
-} 
+}

@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { IconMenu2, IconX } from "@tabler/icons-react";
+import Link from "next/link";
 import {
   motion,
   AnimatePresence,
@@ -46,7 +47,6 @@ interface MobileNavMenuProps {
   children: React.ReactNode;
   className?: string;
   isOpen: boolean;
-  onClose: () => void;
 }
 
 export const Navbar = ({ children, className }: NavbarProps) => {
@@ -125,7 +125,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
       )}
     >
       {items.map((item, idx) => (
-        <a
+        <Link
           onMouseEnter={() => setHovered(idx)}
           onClick={onItemClick}
           className="relative px-4 py-2 text-neutral-600 dark:text-neutral-300"
@@ -139,7 +139,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
             />
           )}
           <span className="relative z-20">{item.name}</span>
-        </a>
+        </Link>
       ))}
     </motion.div>
   );
@@ -195,12 +195,12 @@ export const MobileNavMenu = ({
   children,
   className,
   isOpen,
-  onClose,
 }: MobileNavMenuProps) => {
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          id="mobile-navigation"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -223,23 +223,30 @@ export const MobileNavToggle = ({
   isOpen: boolean;
   onClick: () => void;
 }) => {
-  return isOpen ? (
-    <IconX className="text-black dark:text-white" onClick={onClick} />
-  ) : (
-    <IconMenu2 className="text-black dark:text-white" onClick={onClick} />
+  const Icon = isOpen ? IconX : IconMenu2;
+  return (
+    <button
+      type="button"
+      aria-label={isOpen ? "Close navigation" : "Open navigation"}
+      aria-expanded={isOpen}
+      aria-controls={isOpen ? "mobile-navigation" : undefined}
+      className="p-2 text-black dark:text-white"
+      onClick={onClick}
+    >
+      <Icon aria-hidden="true" />
+    </button>
   );
 };
 
 export const NavbarLogo = () => {
   return (
-    <a
+    <Link
       href="/"
-      className="relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal text-black"
+      className="group relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal text-black"
     >
-      {/* TODO: Change this to the logo of the company */}
       <img
-        src="https://assets.aceternity.com/logo-dark.png"
-        alt="logo"
+        src="/favicon.ico"
+        alt=""
         width={30}
         height={30}
       />
@@ -248,14 +255,14 @@ export const NavbarLogo = () => {
         aria-hidden="true"
         className="block overflow-hidden group relative"
       >
-        <span className="inline-block transition-transform duration-500 ease-out group-hover:-translate-y-full whitespace-nowrap">
+        <span className="inline-block whitespace-pre transition-transform duration-500 ease-out group-hover:-translate-y-full">
           {'La Doi Pasi de IT'.split('').map((letter, index) => (
             <span
               key={index}
               className="inline-block transition-all duration-300 ease-linear opacity-100 group-hover:opacity-0 group-hover:translate-y-3 font-medium text-black dark:text-white"
               style={{ transitionDelay: `${index * 25}ms` }}
             >
-              {letter === ' ' ? ' ' : letter}
+              {letter}
             </span>
           ))}
         </span>
@@ -271,7 +278,7 @@ export const NavbarLogo = () => {
           ))}
         </span>
       </span>
-    </a>
+    </Link>
   );
 };
 

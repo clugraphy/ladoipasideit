@@ -1,36 +1,19 @@
-import { promises as fs } from 'fs';
-import path from 'path';
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
+import type { MetadataRoute } from 'next';
+import { siteUrl } from '@/lib/site';
 
-async function getNoteSlugs(dir: string) {
-  const entries = await fs.readdir(dir, {
-    recursive: true,
-    withFileTypes: true,
-  });
-  return entries
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const blogDirectory = path.join(process.cwd(), 'app', 'b');
+  const entries = await readdir(blogDirectory, { recursive: true, withFileTypes: true });
+  const blogRoutes = entries
     .filter((entry) => entry.isFile() && entry.name === 'page.mdx')
-    .map((entry) => {
-      const relativePath = path.relative(
-        dir,
-        path.join(entry.parentPath, entry.name)
-      );
-      return path.dirname(relativePath);
-    })
-    .map((slug) => slug.replace(/\\/g, '/'));
-}
+    .map((entry) => path.relative(blogDirectory, entry.parentPath))
+    .filter(Boolean)
+    .map((slug) => '/b/' + slug.split(path.sep).map(encodeURIComponent).join('/'))
+    .sort();
 
-export default async function sitemap() {
-  const notesDirectory = path.join(process.cwd(), 'app', 'b');
-  const slugs = await getNoteSlugs(notesDirectory);
-
-  const blog = slugs.map((slug) => ({
-    url: `https://ldpdeit.ceverything.ro/b/${slug}`,
-    lastModified: new Date().toISOString(),
-      }));
-
-  const routes = ['', '/work', '/contact', '/projects'].map((route) => ({
-    url: `https://ldpdeit.ceverything.ro${route}`,
-    lastModified: new Date().toISOString(),
+  return ['/', '/work', '/contact', '/projects', ...blogRoutes].map((route) => ({
+    url: new URL(route, siteUrl).href
   }));
-
-  return [...routes, ...blog];
 }

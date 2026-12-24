@@ -1,17 +1,16 @@
 "use client";
-import { LampContainer } from "@/components/ui/lamp";
+import Link from "next/link";
 import {
     Navbar,
     NavBody,
     NavItems,
     MobileNav,
     NavbarLogo,
-    NavbarButton,
     MobileNavHeader,
     MobileNavToggle,
     MobileNavMenu,
 } from "@/components/ui/resizable-navbar";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import TrueFocus from "@/components/ui/true-focus";
 
 export function NavBar() {
@@ -32,11 +31,6 @@ export function NavBar() {
 
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-    useEffect(() => {
-        // Force dark mode always
-        document.documentElement.classList.add("dark");
-    }, []);
-
     return (
         <div className="relative w-full">
             <Navbar>
@@ -52,23 +46,22 @@ export function NavBar() {
                         <NavbarLogo />
                         <MobileNavToggle
                             isOpen={isMobileMenuOpen}
-                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                            onClick={() => setIsMobileMenuOpen((open) => !open)}
                         />
                     </MobileNavHeader>
 
                     <MobileNavMenu
                         isOpen={isMobileMenuOpen}
-                        onClose={() => setIsMobileMenuOpen(false)}
                     >
-                        {navItems.map((item, idx) => (
-                            <a
-                                key={`mobile-link-${idx}`}
+                        {navItems.map((item) => (
+                            <Link
+                                key={item.link}
                                 href={item.link}
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="relative text-neutral-300"
                             >
                                 <span className="block">{item.name}</span>
-                            </a>
+                            </Link>
                         ))}
                     </MobileNavMenu>
                 </MobileNav>

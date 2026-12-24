@@ -24,6 +24,8 @@ export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
   }, []);
 
   function choose(next: Consent) {
+    Object.assign(window, { [`ga-disable-${measurementId}`]: next === 'denied' });
+
     try {
       localStorage.setItem(consentKey, next);
     } catch {
@@ -38,8 +40,6 @@ export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
           }
         }
       }
-      location.reload();
-      return;
     }
     setConsent(next);
     setShowSettings(false);

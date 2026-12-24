@@ -1,43 +1,28 @@
-FROM node:20-alpine AS base
-
-# Install dependencies only when needed
-FROM base AS deps
-RUN apk add --no-cache libc6-compat
+FROM node:24.24.0-alpine3.25 AS tools
 WORKDIR /app
+RUN apk upgrade --no-cache \
+    && npm install --global corepack@0.37.0 \
+    && corepack enable
 
-# Install pnpm
-RUN corepack enable && corepack prepare pnpm@10.28.1 --activate
-
-# Install dependencies based on the preferred package manager
-COPY package.json pnpm-lock.yaml ./
+FROM tools AS deps
+RUN apk add --no-cache libc6-compat
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
-# Rebuild the source code only when needed
-FROM base AS builder
-WORKDIR /app
-
-# Install pnpm in builder stage
-RUN corepack enable && corepack prepare pnpm@10.28.1 --activate
-
-COPY --from=deps /app/node_modules ./node_modules
+FROM deps AS builder
 COPY . .
 
-# Ensure public directory exists in builder stage
-RUN mkdir -p public
-
-# Next.js collects completely anonymous telemetry data about general usage.
-# Learn more here: https://nextjs.org/telemetry
-# Uncomment the following line in case you want to disable telemetry during the build.
 ENV NEXT_TELEMETRY_DISABLED=1
-
-# Enable sharp pre-build
 ENV SHARP_IGNORE_GLOBAL_LIBVIPS=1
 
 RUN pnpm build
 
 # Production image, copy all the files and run next
-FROM base AS runner
+FROM alpine:3.25 AS runner
 WORKDIR /app
+RUN apk upgrade --no-cache \
+    && apk add --no-cache ca-certificates libstdc++
+COPY --from=tools /usr/local/bin/node /usr/local/bin/node
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -63,4 +48,4 @@ USER nextjs
 
 EXPOSE 3000
 
-CMD ["node", "server.js"] 
+CMD ["node", "server.js"]

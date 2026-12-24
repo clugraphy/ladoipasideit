@@ -2,19 +2,16 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { GoogleAnalytics } from './components/GoogleAnalytics';
-import { unstable_ViewTransition as ViewTransition } from 'react';
+import { ViewTransition } from 'react';
 import { NavBar } from './components/NavBar';
 import { TvNoiseTransition } from './components/CrackedScreenTransition';
-import LetterGlitch from '@/components/ui/letter-glitch';
 import { BackgroundLines } from '@/components/ui/background-lines';
+import { siteUrl } from '@/lib/site';
 
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ladoipasideit.ro'),
-  alternates: {
-    canonical: '/'
-  },
+  metadataBase: siteUrl,
   title: {
     default: 'La Doi Pasi de IT',
     template: '%s | La Doi Pasi de IT'
