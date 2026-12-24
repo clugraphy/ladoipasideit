@@ -127,6 +127,11 @@ html[data-view='editor'] {
   form button { min-height: 46px; background: #f7941d; color: #000; font-size: 15px; font-weight: 700; }
   form button:hover { background: #ffab42; }
 
+  /* Analytics consent */
+  body > section { background: var(--side); border: 1px solid #565f89; box-shadow: none; }
+  body > section h2 { display: block; margin: 0 0 8px; }
+  body > section p { margin: 0; font-size: 14px; line-height: 1.6; }
+
   /* Status bar */
   .site-footer { margin: 0; padding: 8px 16px; background: #3d59a1; font-size: 13px; }
   .site-footer > div { flex-wrap: wrap; justify-content: flex-start; }
