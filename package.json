@@ -2,7 +2,9 @@
   "private": true,
   "packageManager": "pnpm@10.28.1",
   "pnpm": {
-    "onlyBuiltDependencies": ["sharp"]
+    "onlyBuiltDependencies": [
+      "sharp"
+    ]
   },
   "scripts": {
     "dev": "next dev --turbopack",
@@ -11,7 +13,7 @@
     "delete": "rm -rf app/n"
   },
   "dependencies": {
-    "@next/mdx": "15.3.0",
+    "@next/mdx": "15.5.31",
     "@radix-ui/react-slot": "^1.2.2",
     "@radix-ui/react-toast": "^1.2.13",
     "@shadcn/ui": "^0.0.4",
@@ -24,11 +26,11 @@
     "flubber": "^0.4.2",
     "lucide-react": "^0.511.0",
     "motion": "^12.12.1",
-    "next": "15.3.0",
+    "next": "15.5.31",
     "postgres": "^3.4.5",
     "prism-react-renderer": "^2.4.1",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
     "sugar-high": "^0.9.3",
     "tailwind-merge": "^3.3.0"
   },
