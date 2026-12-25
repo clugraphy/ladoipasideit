@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'motion/react'
+import { cn } from '@/lib/utils'
 import { ProjectIcon } from './ProjectIcon'
 
 interface ProjectCardProps {
@@ -23,13 +24,13 @@ export function ProjectCard({ title, description, tech, link, Icon }: ProjectCar
                 rotate: [0, -1, 1, 0],
                 transition: { rotate: { duration: 0.3 } }
             }}
-            className="project-card aspect-square relative p-6 rounded-lg shadow-lg transition-all
+            className={cn(`project-card relative p-6 rounded-lg shadow-lg transition-all
                       bg-gradient-to-br from-yellow-100 to-yellow-200 
                       dark:from-white/90 dark:to-white/95
                       before:content-[''] before:absolute before:top-0 before:left-[50%] 
                       before:w-[40%] before:h-[30px] before:-translate-x-1/2 before:-translate-y-[10px]
                       before:bg-yellow-200/80 dark:before:bg-white/80 before:rounded-t-lg before:shadow-md
-                      flex flex-col"
+                      flex flex-col`, link && 'sm:aspect-square')}
         >
             <div className="flex-1 overflow-auto">
                 {Icon && (
@@ -51,7 +52,7 @@ export function ProjectCard({ title, description, tech, link, Icon }: ProjectCar
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.4, duration: 0.5 }}
-                    className="text-neutral-700 dark:text-neutral-600 mb-4 text-sm line-clamp-4"
+                    className="text-neutral-700 dark:text-neutral-600 mb-4 text-sm"
                 >
                     {description}
                 </motion.p>

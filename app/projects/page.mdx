@@ -2,10 +2,15 @@ import { AnimatedName } from "@/app/b/components/animated-name.tsx";
 import { ProjectsLayout } from "@/components/projects/ProjectsLayout";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import {
-  AlphaIcon,
-  BetaIcon,
-  GammaIcon,
+  ChessIcon,
+  DashboardIcon,
   DeltaIcon,
+  GammaIcon,
+  GroceryIcon,
+  PizzaIcon,
+  QuoteIcon,
+  SquintIcon,
+  StreamerIcon,
 } from "@/components/projects/icons";
 
 export const metadata = {
@@ -24,33 +29,73 @@ export const metadata = {
 
 Here are some of the projects I've worked on, showcasing my skills and interests in various areas of development.
 
+## What I'm building
+
   <div className="grid grid-cols-1 gap-12 mt-12 max-w-xl mx-auto px-4">
     <ProjectCard
-      title="Awesome Project Alpha"
-      description="A revolutionary platform for managing tasks and boosting productivity, built with cutting-edge technologies."
-      tech={["Next.js", "Tailwind CSS", "Supabase", "TypeScript"]}
-      link="https://example.com/alpha"
-      Icon={AlphaIcon}
+      title="High Tech Fun"
+      description="A device that sits on a streamer's monitor, with swappable turret, confetti and mist modules that friends or viewers set off from anywhere."
+      Icon={StreamerIcon}
     />
     <ProjectCard
-      title="Project Beta Showcase"
-      description="An interactive web application designed to showcase digital art and connect artists with enthusiasts."
-      tech={["React", "Firebase", "Framer Motion"]}
-      link="https://example.com/beta"
-      Icon={BetaIcon}
+      title="Aladin Dashboard"
+      description="One place to run my family's grocery stores: sales analytics, stock, and forecasts of what to order next."
+      Icon={DashboardIcon}
     />
     <ProjectCard
-      title="Gamma Initiative"
-      description="An open-source tool for developers to streamline their workflow and automate repetitive tasks."
-      tech={["Python", "Docker", "FastAPI"]}
-      Icon={GammaIcon}
+      title="Endgame"
+      description="A chess workspace: analyse your games, train tactics and play live against other people."
+      Icon={ChessIcon}
     />
     <ProjectCard
-      title="Delta Data Visualizer"
-      description="A web app that turns complex datasets into beautiful and understandable visualizations."
-      tech={["D3.js", "SvelteKit", "PostgreSQL"]}
-      link="https://example.com/delta"
+      title="QuotePocket"
+      description="A phone app for painters and cleaners. Pick the services, set the quantities and send the customer a professional quote."
+      Icon={QuoteIcon}
+    />
+    <ProjectCard
+      title="Squint"
+      description="A party app for 2 to 8 people: send fire, mist, confetti or a slap to a friend's screen and watch the face on it react."
+      Icon={SquintIcon}
+    />
+    <ProjectCard
+      title="Online supermarket"
+      description="Grocery ordering for Perișoru: order on the web or on your phone, then pick it up from the store."
+      Icon={GroceryIcon}
+    />
+  </div>
+
+## Ideas on my list
+
+- **Com-Unity**: a home for a makerspace community
+- **Direct Democracy**: a platform for digital democracy, with blockchain and AI agents
+- **Automated gym**: a gym that members open with a keycard
+- **Motivation Escrow**: an app that puts money behind your goals to keep you accountable
+- **AR Warehouse Locator**: augmented reality that shows you where a product is in the warehouse
+- **Smart vending machines**
+
+## Code on GitHub
+
+  <div className="grid grid-cols-1 gap-12 mt-12 max-w-xl mx-auto px-4">
+    <ProjectCard
+      title="CS2 Prediction Market"
+      description="My Colosseum Solana Hackathon 2025 entry: a market for Counter-Strike 2 match results, with YES/NO tokens and a web app. Extends an open-source contract."
+      tech={["Solana", "Anchor", "Rust", "React", "TypeScript"]}
+      link="https://github.com/clugraphy/Hackathon-Prediction-Market-Solana"
       Icon={DeltaIcon}
+    />
+    <ProjectCard
+      title="Gamified Pizza"
+      description="My SDA Academy project: a pizza shop where every product also has a price in Pizzereum, a game currency. Builds on an open-source Django store."
+      tech={["Python", "Django", "Docker"]}
+      link="https://github.com/clugraphy/gamified-pizza"
+      Icon={PizzaIcon}
+    />
+    <ProjectCard
+      title="La Doi Pasi de IT"
+      description="This website: a devlog written in MDX that you can read in three views. Based on Lee Robinson's site template."
+      tech={["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX"]}
+      link="https://github.com/clugraphy/ladoipasideit"
+      Icon={GammaIcon}
     />
   </div>
 </ProjectsLayout>
