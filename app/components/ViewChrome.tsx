@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { navItems } from '@/lib/site';
+import { Logo } from './Logo';
 import type { Post } from '@/lib/posts';
 
 /** Header of the "Magazin" view: shop sign and awning. */
@@ -11,7 +12,7 @@ export function ShopHeader() {
   return (
     <header className="shop-header only-magazin">
       <div className="shop-sign">
-        <Link href="/" className="shop-name">La Doi Pași de IT</Link>
+        <Link href="/" className="shop-name"><Logo size={44} />La Doi Pași de IT</Link>
         <nav aria-label="Magazin">
           {navItems.map((item) => (
             <Link key={item.link} href={item.link} aria-current={pathname === item.link ? 'page' : undefined}>
@@ -44,7 +45,7 @@ export function EditorChrome({ posts }: { posts: Post[] }) {
   return (
     <header className="editor-chrome only-editor">
       <nav className="editor-explorer" aria-label="Fișiere">
-        <Link href="/" className="editor-project">ladoipasideit</Link>
+        <Link href="/" className="editor-project"><Logo size={24} />ladoipasideit</Link>
         <ul>{pages.map(fileLink)}</ul>
         <p>b/</p>
         <ul className="editor-folder">{postFiles.map(fileLink)}</ul>

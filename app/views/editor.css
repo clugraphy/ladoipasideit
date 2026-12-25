@@ -155,7 +155,7 @@ html[data-view='editor'] {
       border-right: 1px solid var(--line);
     }
     .editor-explorer ul { display: block; }
-    .editor-explorer .editor-project { display: block; padding: 4px 20px 14px; color: #fff; font-weight: 700; }
+    .editor-explorer .editor-project { display: flex; align-items: center; gap: 10px; padding: 4px 20px 14px; color: #fff; font-weight: 700; }
     .editor-explorer p { display: block; margin: 8px 0 0; padding: 6px 20px; font-size: 14px; color: var(--text); }
     .editor-explorer li a { padding: 6px 20px; overflow: hidden; text-overflow: ellipsis; }
     .editor-explorer .editor-folder a { padding-left: 36px; }

@@ -31,6 +31,9 @@ html[data-view='magazin'] {
     color: #fff;
   }
   .shop-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font: 800 34px/1 var(--font-shop), sans-serif;
   }
   .shop-sign nav { display: flex; gap: 4px; margin-left: -12px; }

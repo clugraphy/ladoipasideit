@@ -1,4 +1,5 @@
 "use client";
+import { Logo } from "@/app/components/Logo";
 import { cn } from "@/lib/utils";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import Link from "next/link";
@@ -244,12 +245,7 @@ export const NavbarLogo = () => {
       href="/"
       className="group relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal text-black"
     >
-      <img
-        src="/favicon.ico"
-        alt=""
-        width={30}
-        height={30}
-      />
+      <Logo size={32} />
       <span className="sr-only">La Doi Pasi de IT</span>
       <span
         aria-hidden="true"
