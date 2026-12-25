@@ -193,7 +193,7 @@ html[data-view='magazin'] {
   .home-links h2 { color: #fff; text-transform: none; }
   .home-links h2::first-letter { text-transform: uppercase; }
   .home-links ul { display: grid; gap: 10px; padding: 0; list-style: none; }
-  .home-links li { padding: 0; }
+  .home-links li { padding: 0; color: #fff; font-size: 18px; }
   .home-links a {
     display: block;
     padding: 14px 18px;
