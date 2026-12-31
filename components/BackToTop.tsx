@@ -26,9 +26,9 @@ export default function BackToTop() {
   if (!mounted) return null
 
   // Portal bypasses .site-canvas CSS masks (Magazin style) and the wrapper div 
-  // prevents body > button stretching (Magazin/Editor styles).
+  // prevents body > button stretching (Magazin/Editor styles). It sits above the chat button.
   return createPortal(
-    <div className="fixed bottom-8 right-8 z-40">
+    <div className="fixed bottom-[84px] right-[26px] z-40">
       {visible && (
         <Button
           variant="secondary"

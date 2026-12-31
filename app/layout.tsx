@@ -2,8 +2,10 @@ import './globals.css';
 import './views/views.css';
 import './views/magazin.css';
 import './views/editor.css';
+import './views/chat.css';
 import type { Metadata } from 'next';
 import { Barlow_Condensed, Inter, JetBrains_Mono } from 'next/font/google';
+import { ChatBox } from './components/ChatBox';
 import { GoogleAnalytics } from './components/GoogleAnalytics';
 import { ViewTransition } from 'react';
 import { NavBar } from './components/NavBar';
@@ -69,6 +71,7 @@ export default async function RootLayout({
           </main>
         </div>
         <Footer />
+        <ChatBox />
         <GoogleAnalytics measurementId="G-4DXVWFL2BM" />
       </body>
     </html>

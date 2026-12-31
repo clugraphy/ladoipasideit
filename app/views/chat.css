@@ -1,0 +1,239 @@
+/* The chat box. Each view changes only the variables at the end. It stays below
+   the analytics consent (z-50), so that choice always comes first. */
+.chat {
+  --chat-page: #171717;
+  --chat-line: #525252;
+  --chat-ink: #ededed;
+  --chat-soft: #a3a3a3;
+  --chat-reply: #2a2a2a;
+  --chat-own: #f7941d;
+  --chat-own-ink: #000;
+  --chat-link: #ffb45e;
+  --chat-corner: 14px;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 45;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.chat button {
+  cursor: pointer;
+}
+
+.chat :is(a, button, textarea):focus-visible {
+  outline: 2px solid var(--chat-own);
+  outline-offset: 2px;
+}
+
+.chat .chat-launcher {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-left: auto;
+  border: 2px solid var(--chat-line);
+  border-radius: 50%;
+  background: var(--chat-page);
+}
+
+.chat .chat-launcher:hover {
+  border-color: var(--chat-own);
+}
+
+.chat .chat-panel {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  right: 0;
+  bottom: 68px;
+  width: min(380px, calc(100vw - 32px));
+  height: min(560px, calc(100dvh - 156px));
+  overflow: hidden;
+  border: 1px solid var(--chat-line);
+  border-radius: var(--chat-corner);
+  background: var(--chat-page);
+  color: var(--chat-ink);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+}
+
+.chat .chat-panel:focus {
+  outline: none;
+}
+
+.chat .chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 10px 14px;
+  border-bottom: 1px solid var(--chat-line);
+}
+
+.chat .chat-header div {
+  flex: 1;
+  line-height: 1.3;
+}
+
+.chat .chat-header strong {
+  display: block;
+  font-weight: 700;
+}
+
+.chat .chat-header span {
+  color: var(--chat-soft);
+  font-size: 13px;
+}
+
+.chat .chat-header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.chat .chat-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chat .chat-text {
+  align-self: flex-start;
+  max-width: 88%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--chat-corner);
+  background: var(--chat-reply);
+  color: var(--chat-ink);
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.chat .chat-own {
+  align-self: flex-end;
+  background: var(--chat-own);
+  color: var(--chat-own-ink);
+}
+
+.chat .chat-waiting {
+  color: var(--chat-soft);
+}
+
+.chat .chat-problem {
+  border: 1px solid var(--chat-own);
+  background: none;
+}
+
+.chat .chat-text a {
+  color: var(--chat-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chat .chat-questions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.chat .chat-questions button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--chat-line);
+  border-radius: var(--chat-corner);
+  text-align: left;
+}
+
+.chat .chat-questions button:hover {
+  border-color: var(--chat-own);
+}
+
+.chat .chat-form {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px 6px;
+  border-top: 1px solid var(--chat-line);
+}
+
+/* 16px keeps iOS from zooming in when the field gets focus. */
+.chat .chat-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--chat-line);
+  border-radius: calc(var(--chat-corner) / 2);
+  background: none;
+  color: var(--chat-ink);
+  font-size: 16px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.chat .chat-form textarea::placeholder {
+  color: var(--chat-soft);
+  opacity: 1;
+}
+
+.chat .chat-form button {
+  align-self: stretch;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: calc(var(--chat-corner) / 2);
+  background: var(--chat-own);
+  color: var(--chat-own-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.chat .chat-form button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.chat .chat-note {
+  margin: 0;
+  padding: 0 14px 12px;
+  color: var(--chat-soft);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Let the footer links scroll clear of the chat and back-to-top buttons. */
+@media (max-width: 639px) {
+  body {
+    padding-bottom: 96px;
+  }
+}
+
+[data-view='magazin'] .chat {
+  --chat-page: #fff;
+  --chat-line: var(--leaf-deep);
+  --chat-ink: var(--ink);
+  --chat-soft: var(--soft);
+  --chat-reply: var(--leaf-pale);
+  --chat-own: var(--leaf-deep);
+  --chat-own-ink: #fff;
+  --chat-link: var(--leaf-deep);
+  --chat-corner: 0px;
+}
+
+[data-view='editor'] .chat {
+  --chat-page: var(--side);
+  --chat-line: #565f89;
+  --chat-ink: var(--text);
+  --chat-soft: var(--dim);
+  --chat-reply: #24283b;
+  --chat-corner: 0px;
+  font-size: 14px;
+}
